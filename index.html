@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Página Web</title>
+    <title>Empatia e Cooperação</title>
     <style>
-        /* Configurações Globais / Resets */
+        /* --- RESET E CONFIGURAÇÕES GERAIS --- */
         * {
             margin: 0;
             padding: 0;
@@ -17,178 +17,147 @@
             background-color: #f4f7f6;
             color: #333;
             line-height: 1.6;
-        }
-
-        /* 1. Header */
-        .header {
-            background-color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 10%;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #3498db;
-        }
-
-        /* 2. Seção Hero (Destaque) */
-        .hero {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            color: white;
-            height: 60vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-            margin-top: 70px; /* Compensa o header fixo */
+            min-height: 100vh;
         }
 
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 20px;
-            margin-bottom: 30px;
-            max-width: 600px;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: #e74c3c;
+        /* --- CABEÇALHO --- */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
             color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #c0392b;
-        }
-
-        /* 3. Seção de Cards (Conteúdo) */
-        .content-section {
-            padding: 60px 10%;
             text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .section-title {
-            font-size: 32px;
-            margin-bottom: 40px;
-            color: #2c3e50;
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
         }
 
-        .cards-container {
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL (CONTAINER) --- */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
             display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap; /* Garante que quebre linha em telas menores */
+            gap: 2rem;
+            flex-wrap: wrap; /* Garante que fique responsivo em telas menores */
+            justify-content: center;
+            flex: 1;
         }
 
+        /* --- CARDS --- */
         .card {
             background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 2rem;
             flex: 1;
-            min-width: 250px;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+            min-width: 280px; /* Impede que o card esmague em telas pequenas */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid transparent;
+        }
+
+        /* Cores temáticas para cada card */
+        .card.empatia {
+            border-top-color: #ff6b6b;
+        }
+
+        .card.cooperacao {
+            border-top-color: #4dadf7;
         }
 
         .card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
         }
 
-        .card h3 {
-            margin-bottom: 15px;
-            color: #3498db;
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
         }
 
-        /* 4. Rodapé */
-        .footer {
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- LISTAS DE AÇÃO --- */
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        /* Marcadores personalizados */
+        .card.empatia ul li::before {
+            content: "❤️";
+            position: absolute;
+            left: 0;
+        }
+
+        .card.cooperacao ul li::before {
+            content: "🤝";
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
             background-color: #2c3e50;
-            color: white;
+            color: #a0aec0;
             text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
-
-        /* Responsividadeb para celulares */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
-            .hero p { font-size: 16px; }
-            .cards-container { flex-direction: column; }
+            padding: 1.5rem 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-    <header class="header">
-        <div class="logo">MeuSite</div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#recursos">Recursos</a></li>
-            </ul>
-        </nav>
+    <header>
+        <h1>Construindo Pontes</h1>
+        <p>Os pilares fundamentais para uma convivência mais harmônica e justa.</p>
     </header>
 
-    <section class="hero" id="inicio">
-        <h1>Construa seu Futuro Digital</h1>
-        <p>Uma página moderna, rápida e totalmente responsiva criada apenas com a estrutura do HTML e o estilo do CSS.</p>
-        <a href="#recursos" class="btn">Saiba Mais</a>
-    </section>
+    <main class="container">
+        <section class="card empatia">
+            <h2>Empatia</h2>
+            <p>Empatia é a capacidade de se colocar no lugar do outro, compreender seus sentimentos, perspectivas e agir com compaixão.</p>
+            <h3>Como praticar:</h3>
+            <ul>
+                <li>Pratique a escuta ativa, sem julgar ou interromper.</li>
+                <li>Valide os sentimentos das pessoas ao seu redor.</li>
+                <li>Esteja aberto a entender realidades diferentes da sua.</li>
+            </ul>
+        </section>
 
-    <section class="content-section" id="recursos">
-        <h2 class="section-title">Nossos Serviços</h2>
-        <div class="cards-container">
-            <div class="card">
-                <h3>Design Moderno</h3>
-                <p>Visual limpo e atraente adaptado para qualquer tipo de projeto ou marca.</p>
-            </div>
-            <div class="card">
-                <h3>Responsividade</h3>
-                <p>Layout que se adapta perfeitamente a computadores, tablets e celulares.</p>
-            </div>
-            <div class="card">
-                <h3>Código Limpo</h3>
-                <p>Estrutura organizada utilizando as melhores práticas de HTML5 e CSS3.</p>
-            </div>
-        </div>
-    </section>
+        <section class="card cooperacao">
+            <h2>Cooperação</h2>
+            <p>Cooperação é o ato de trabalhar em conjunto para alcançar um objetivo comum, unindo forças onde todos saem ganhando.</p>
+            <h3>Como praticar:</h3>
+            <ul>
+                <li>Compartilhe conhecimentos e ferramentas de apoio.</li>
+                <li>Divida tarefas de forma justa e equilibrada.</li>
+                <li>Celebre o sucesso e o crescimento do grupo.</li>
+            </ul>
+        </section>
+    </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 MeuSite. Criado exclusivamente com HTML e CSS.</p>
+    <footer>
+        <p>"O talento vence jogos, mas o trabalho em equipe e a inteligência vencem campeonatos."</p>
     </footer>
 
 </body>
